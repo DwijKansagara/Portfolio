@@ -16,7 +16,7 @@ const allowedSites = new Set([
   "doomsday",
 ]);
 const allowedOrigins = new Set([
-  "https://portfolio-dwij.antideploy.app",
+  "https://dwij.antideploy.app",
   "https://about-me.antideploy.com",
   "https://dwij-jarvis.antideploy.com",
   "https://lumina.antideploy.com",
