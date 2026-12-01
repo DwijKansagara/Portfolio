@@ -1,5 +1,10 @@
 (() => {
-  const endpoint = "https://dwij-signal.vercel.app/api/engagement";
+  const sameOriginApi =
+    typeof window !== "undefined" &&
+    window.location.hostname === "dwij.antideploy.app";
+  const endpoint = sameOriginApi
+    ? "/api/engagement"
+    : "https://dwij-signal.vercel.app/api/engagement";
   class DwijEngagement extends HTMLElement {
     connectedCallback() {
       if (this.shadowRoot) return;

@@ -185,13 +185,14 @@ app.use((req, res, next) => {
     "Content-Security-Policy": [
       "default-src 'self'",
       "base-uri 'self'",
-      "connect-src 'self' https://dwij-signal.vercel.app https://huggingface.co https://*.hf.co https://github.com https://raw.githubusercontent.com",
+      "connect-src 'self' https://dwij-signal.vercel.app https://cloudflareinsights.com https://huggingface.co https://*.hf.co https://github.com https://raw.githubusercontent.com",
       "font-src 'self'",
       "form-action 'self'",
       "frame-ancestors 'none'",
-      "img-src 'self' data:",
+      "img-src 'self' data: blob:",
+      "media-src 'self' blob:",
       "object-src 'none'",
-      "script-src 'self'",
+      "script-src 'self' 'wasm-unsafe-eval' https://static.cloudflareinsights.com",
       "style-src 'self' 'unsafe-inline'",
       "worker-src 'self' blob:",
     ].join("; "),
@@ -329,7 +330,20 @@ app.get("/badge/:site.svg", async (req, res) => {
 app.use(
   express.static(path.join(__dirname, "dist"), {
     extensions: ["html"],
-    maxAge: process.env.NODE_ENV === "production" ? "1h" : 0,
+    setHeaders(res, filePath) {
+      if (filePath.endsWith(".html")) {
+        res.setHeader("Cache-Control", "no-cache, must-revalidate");
+      } else if (
+        isProduction &&
+        filePath.includes(`${path.sep}assets${path.sep}`)
+      ) {
+        res.setHeader("Cache-Control", "public, max-age=31536000, immutable");
+      } else if (isProduction) {
+        res.setHeader("Cache-Control", "public, max-age=3600");
+      } else {
+        res.setHeader("Cache-Control", "no-store");
+      }
+    },
   }),
 );
 
