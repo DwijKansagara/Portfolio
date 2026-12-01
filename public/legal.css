@@ -1,17 +1,17 @@
 :root {
   color-scheme: dark;
-  font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  color: #eeefe7;
-  background: #10120f;
-  --surface: #1a1d18;
-  --text: #eeefe7;
-  --muted: #b8bcaf;
-  --line: #ffffff24;
-  --accent: #d3f36b;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #ffffff;
+  background: #050506;
+  --surface: #141418;
+  --text: #ffffff;
+  --muted: #8a8a93;
+  --line: rgba(255, 255, 255, 0.12);
+  --accent: #ff2d55;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; min-width: 320px; background: #10120f; color: var(--text); }
+body { margin: 0; min-width: 320px; background: #050506; color: var(--text); }
 a { color: inherit; text-underline-offset: 3px; }
 a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 .legal-header,
