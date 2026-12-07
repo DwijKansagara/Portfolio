@@ -1291,6 +1291,24 @@
   border-top: 1px solid var(--border-rest);
   padding-top: 28px;
   display: grid;
+  grid-template-columns: minmax(0, 1fr) 240px;
+  gap: 16px;
+  align-items: stretch;
+}
+
+.github-hairline-box {
+  border: 1px solid var(--border-rest);
+  background: var(--bg-elevated);
+  display: grid;
+  place-items: center;
+  padding: 8px 14px;
+  min-height: 92px;
+}
+
+.github-hairline-figure {
+  width: 100%;
+  max-width: 210px;
+  color: var(--text-secondary);
 }
 
 .github-profile-row {
@@ -2443,6 +2461,7 @@
 @media (max-width: 899px) {
   .section-heading,
   .work-stack-row,
+  .github-workbench,
   .about-grid,
   .playground,
   .journey-layout,

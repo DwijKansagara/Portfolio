@@ -3,6 +3,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { motion } from "framer-motion";
 import { ArrowUpRight, GitBranch as Github } from "lucide-react";
+import { Branches } from "@lucasmarkes/hairline/react";
 import { ProjectVisual } from "../ProjectVisual";
 import {
   SOCIAL_LINKS,
@@ -483,6 +484,14 @@ export function SelectedWorkShowcase({
             <ArrowUpRight size={15} />
           </span>
         </motion.a>
+        <div className="github-hairline-box" aria-hidden="true">
+          <Branches
+            theme="dark"
+            play={!paused}
+            intensity={0.65}
+            className="github-hairline-figure"
+          />
+        </div>
       </div>
     </section>
   );
