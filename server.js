@@ -21,6 +21,7 @@ const allowedOrigins = new Set([
   "https://dwij-jarvis.antideploy.com",
   "https://lumina.antideploy.com",
   "https://doomsday.antideploy.com",
+  "https://doomsday-static.antideploy.app",
 ]);
 const isProduction = process.env.NODE_ENV === "production";
 const localOriginPattern = /^http:\/\/(localhost|127\.0\.0\.1):\d+$/;
