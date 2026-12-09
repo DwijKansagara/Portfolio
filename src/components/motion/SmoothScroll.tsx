@@ -1,49 +1,58 @@
-import { useEffect } from "react";
+"use client";
+
+import { useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 import Lenis from "lenis";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { setActiveLenis } from "./scrollManager";
 
 /**
- * Coordinates Lenis smooth inertia scrolling with GSAP ScrollTrigger ticks.
- * Can be disabled interactively via the hero motion pause toggle.
+ * Global Lenis inertial smooth-scrolling wrapper synced with requestAnimationFrame.
+ * Automatically resets scroll position to top on route transitions.
  */
-export function SmoothScroll({ paused = false }: { paused?: boolean }) {
+export function SmoothScroll({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
+  const lenisRef = useRef<Lenis | null>(null);
+
   useEffect(() => {
-    if (
-      paused ||
-      typeof window === "undefined" ||
-      typeof ResizeObserver !== "function" ||
-      typeof window.matchMedia !== "function"
-    ) {
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (prefersReduced) {
       return;
     }
 
-    gsap.registerPlugin(ScrollTrigger);
-
     const lenis = new Lenis({
-      lerp: 0.085,
+      lerp: 0.08,
+      duration: 1.2,
       smoothWheel: true,
-      respectReducedMotion: false,
+      wheelMultiplier: 0.95,
+      touchMultiplier: 1.5,
     });
 
-    setActiveLenis(lenis);
-    const onScroll = () => ScrollTrigger.update();
-    lenis.on("scroll", onScroll);
+    lenisRef.current = lenis;
+    let rafId = 0;
 
-    const tick = (time: number) => {
-      lenis.raf(time * 1000);
-    };
-    gsap.ticker.add(tick);
-    gsap.ticker.lagSmoothing(0);
+    function raf(time: number) {
+      lenis.raf(time);
+      rafId = requestAnimationFrame(raf);
+    }
+
+    rafId = requestAnimationFrame(raf);
 
     return () => {
-      gsap.ticker.remove(tick);
-      lenis.off("scroll", onScroll);
+      cancelAnimationFrame(rafId);
       lenis.destroy();
-      setActiveLenis(null);
+      lenisRef.current = null;
     };
-  }, [paused]);
+  }, []);
 
-  return null;
+  useEffect(() => {
+    if (lenisRef.current) {
+      lenisRef.current.scrollTo(0, { immediate: true });
+    } else if (typeof window !== "undefined") {
+      window.scrollTo({ top: 0, behavior: "auto" });
+    }
+  }, [pathname]);
+
+  return <>{children}</>;
 }

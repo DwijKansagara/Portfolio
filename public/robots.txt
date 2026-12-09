@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://dwij.antideploy.app/sitemap.xml
