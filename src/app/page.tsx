@@ -13,6 +13,7 @@ import { StickyAnnotations } from "@/components/motion/StickyAnnotations";
 import { MagneticButton } from "@/components/motion/MagneticButton";
 import { DoomsdayDepthCarousel } from "@/components/motion/DoomsdayDepthCarousel";
 import { KineticText } from "@/components/motion/KineticText";
+import { LiquidRevealZone } from "@/components/motion/LiquidCursor";
 import { ScrollCueVector } from "@/components/motion/VectorMicroAnim";
 
 export default function HomePage() {
@@ -38,7 +39,21 @@ export default function HomePage() {
           <AgenticHero>
             <div className="absolute inset-0 z-10 flex items-center justify-center pb-[18svh] pt-20 text-white [filter:drop-shadow(0_2px_20px_rgba(6,28,62,0.5))]">
               <div className="wrap">
-                <div className="mx-auto max-w-[72rem] text-balance text-center">
+                <LiquidRevealZone
+                  className="mx-auto max-w-[72rem] text-balance text-center"
+                  revealLayer={
+                    <div className="flex h-full w-full items-center justify-center text-[#f9966c]">
+                      <div className="display text-[clamp(2.1rem,min(5.3vw,11.5svh),6.1rem)]">
+                        <span className="block">
+                          Hi, I&apos;m {SITE_PROFILE.shortName}
+                        </span>
+                        <span className="block">
+                          Full-Stack, AI &amp; Robotics.
+                        </span>
+                      </div>
+                    </div>
+                  }
+                >
                   <h1 className="display text-[clamp(2.1rem,min(5.3vw,11.5svh),6.1rem)]">
                     <span className="block">
                       <KineticText
@@ -51,7 +66,7 @@ export default function HomePage() {
                       <KineticText text="Full-Stack, AI & Robotics." immediate />
                     </span>
                   </h1>
-                </div>
+                </LiquidRevealZone>
               </div>
             </div>
 
@@ -152,11 +167,22 @@ export default function HomePage() {
       <section className="wrap pb-24 pt-4 md:pb-36">
         <div className="mb-10 flex flex-wrap items-end justify-between gap-4 md:mb-12">
           <Reveal>
-            <p className="eyebrow mb-5">Selected work</p>
-            <h2 className="display text-[clamp(2.5rem,8.5vw,8.5rem)]">
-              <span className="block">Things I&apos;ve</span>
-              <span className="block serif text-gradient">shipped</span>
-            </h2>
+            <LiquidRevealZone
+              revealLayer={
+                <div className="pt-8">
+                  <h2 className="display text-[clamp(2.5rem,8.5vw,8.5rem)] text-[#f9966c]">
+                    <span className="block">Things I&apos;ve</span>
+                    <span className="block serif">shipped</span>
+                  </h2>
+                </div>
+              }
+            >
+              <p className="eyebrow mb-5">Selected work</p>
+              <h2 className="display text-[clamp(2.5rem,8.5vw,8.5rem)]">
+                <span className="block">Things I&apos;ve</span>
+                <span className="block serif text-gradient">shipped</span>
+              </h2>
+            </LiquidRevealZone>
           </Reveal>
 
           <Reveal delay={0.08}>

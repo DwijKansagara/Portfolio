@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useMotionValue, useSpring } from "framer-motion";
 
 /**
@@ -75,8 +75,8 @@ export function LiquidCursor() {
         <motion.div
           style={{ x: trailX, y: trailY }}
           animate={{
-            scale: hoveringInteractive ? 1.8 : 1,
-            opacity: hoveringInteractive ? 0.28 : 0.16,
+            scale: hoveringInteractive ? 1.85 : 1,
+            opacity: hoveringInteractive ? 0.32 : 0.18,
           }}
           transition={{ duration: 0.2 }}
           className="-ml-6 -mt-6 h-12 w-12 rounded-full bg-primary"
@@ -87,6 +87,58 @@ export function LiquidCursor() {
           transition={{ duration: 0.18 }}
           className="-ml-2 -mt-2 h-4 w-4 rounded-full bg-primary mix-blend-difference"
         />
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Dual-layer reveal zone that uncovers an underlying #f9966c coral-accent &
+ * architectural wireframe grid layer inside a dynamic clip-path circle.
+ */
+export function LiquidRevealZone({
+  children,
+  revealLayer,
+  className = "",
+}: {
+  children: React.ReactNode;
+  revealLayer: React.ReactNode;
+  className?: string;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [pos, setPos] = useState({ x: 0, y: 0, active: false });
+
+  const handleMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    const el = ref.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    setPos({
+      x: e.clientX - rect.left,
+      y: e.clientY - rect.top,
+      active: true,
+    });
+  };
+
+  return (
+    <div
+      ref={ref}
+      onPointerMove={handleMove}
+      onPointerLeave={() => setPos((p) => ({ ...p, active: false }))}
+      className={`relative ${className}`}
+    >
+      {children}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 select-none transition-opacity duration-200"
+        style={{
+          opacity: pos.active ? 1 : 0,
+          clipPath: `circle(${pos.active ? 96 : 0}px at ${pos.x}px ${pos.y}px)`,
+          backgroundImage:
+            "linear-gradient(to right, rgba(249,150,108,0.16) 1px, transparent 1px), linear-gradient(to bottom, rgba(249,150,108,0.16) 1px, transparent 1px)",
+          backgroundSize: "24px 24px",
+        }}
+      >
+        {revealLayer}
       </div>
     </div>
   );

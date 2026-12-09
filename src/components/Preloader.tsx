@@ -80,6 +80,13 @@ export function Preloader() {
     triggerExit();
   };
 
+  const stageText =
+    count < 38
+      ? "[01] COMPILING GLSL SHADERS"
+      : count < 82
+        ? "[02] HYDRATING WORKSPACE"
+        : "[03] READY";
+
   if (phase === "done") return null;
 
   return (
@@ -121,8 +128,13 @@ export function Preloader() {
 
       {/* Center Monogram & Peach-Coral Progress Line */}
       <div className="relative flex flex-col items-start gap-4">
-        <div className="font-display text-4xl font-bold tracking-tight text-[#f3f3ec] sm:text-5xl">
-          DK<span className="font-serif italic font-normal text-[#f9966c]">.</span>
+        <div className="flex w-full items-baseline justify-between gap-4">
+          <div className="font-display text-4xl font-bold tracking-tight text-[#f3f3ec] sm:text-5xl">
+            DK<span className="font-serif italic font-normal text-[#f9966c]">.</span>
+          </div>
+          <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#f9966c]">
+            {stageText}
+          </span>
         </div>
         <div className="h-[2px] w-full overflow-hidden rounded-full bg-white/10">
           <div

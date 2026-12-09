@@ -20,16 +20,19 @@ void main() {
   vec2 m = u_mouse / u_resolution.xy;
   float dist = distance(uv, vec2(m.x, 1.0 - m.y));
 
-  float wave = sin(uv.x * 4.5 + u_time * 0.35) * cos(uv.y * 3.5 - u_time * 0.25);
-  float glow = exp(-dist * 3.2) * 0.28;
+  float wave = sin(uv.x * 4.5 + u_time * 0.45) * cos(uv.y * 3.5 - u_time * 0.3);
+  float wave2 = sin((uv.x + uv.y) * 3.2 - u_time * 0.25);
+  float glow = exp(-dist * 2.8) * 0.45;
 
   vec3 base = vec3(0.059, 0.063, 0.055);
-  vec3 sage = vec3(0.118, 0.141, 0.106);
+  vec3 sage = vec3(0.14, 0.18, 0.12);
+  vec3 amber = vec3(0.75, 0.48, 0.25);
   vec3 coral = vec3(0.976, 0.588, 0.424);
 
   vec3 col = mix(base, sage, 0.5 + 0.5 * wave);
-  col += coral * glow * 0.65;
-  gl_FragColor = vec4(col, 0.36);
+  col = mix(col, amber, max(0.0, wave2) * 0.16);
+  col += coral * glow * 0.8;
+  gl_FragColor = vec4(col, 0.56);
 }
 `;
 
@@ -125,7 +128,7 @@ export function ShaderAtmosphere() {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 h-full w-full opacity-60 mix-blend-screen"
+      className="pointer-events-none absolute inset-0 h-full w-full opacity-75 mix-blend-screen"
     />
   );
 }
