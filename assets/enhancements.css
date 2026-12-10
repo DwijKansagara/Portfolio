@@ -1,0 +1,755 @@
+/* Dwij Kansagara — Obsidian Black & Plain-White Borderless Theme (Zero Cyan, Zero Green, Zero Blur, Zero Borders) */
+:root {
+  --brand-accent: #ffffff !important;
+  --color-accent: #ffffff !important;
+}
+
+.text-accent {
+  color: #ffffff !important;
+}
+
+/* Hide redundant original [ NAV ] & Get in touch button */
+nav.grid.content-start.gap-3,
+button.border-dashed.top-8.right-8 {
+  display: none !important;
+  pointer-events: none !important;
+}
+
+/* Hide [ INDEX ] & bottom footer on /about */
+body[data-dk-route="about"] ol,
+body[data-dk-route="about"] .col-span-3.grid.content-start.gap-3,
+body[data-dk-route="about"] footer.absolute {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Dual-Layer Liquid Cursor (Desktop pointer: fine only) */
+.dk-cursor-dot,
+.dk-cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 9999;
+  will-change: transform, opacity;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.dk-cursor-dot {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 9999px;
+  background: #ffffff;
+}
+
+.dk-cursor-ring {
+  width: 36px;
+  height: 36px;
+  margin: -18px 0 0 -18px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.9);
+  mix-blend-mode: difference;
+  transition: width 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+              height 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+              margin 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 0.2s ease;
+}
+
+.dk-cursor-ring.dk-cursor-hover {
+  width: 64px;
+  height: 64px;
+  margin: -32px 0 0 -32px;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .dk-cursor-dot,
+  .dk-cursor-ring {
+    display: none !important;
+  }
+}
+
+/* Top-Right Unified Nav */
+.dk-hud-nav {
+  position: fixed;
+  top: 1.75rem;
+  right: 2rem;
+  z-index: 45;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border-radius: 8px;
+  background: rgba(10, 11, 13, 0.82);
+  border: none !important;
+  outline: none;
+  box-shadow: none;
+  font-family: "Geist Mono", ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  pointer-events: auto;
+}
+
+.dk-hud-nav button {
+  cursor: pointer;
+  border: none !important;
+  outline: none;
+  box-shadow: none;
+  border-radius: 6px;
+  padding: 0.42rem 0.85rem;
+  background: transparent;
+  color: #8a8d93;
+  opacity: 0.65;
+  transition: color 0.18s ease, opacity 0.18s ease, background-color 0.18s ease;
+}
+
+.dk-hud-nav button:hover {
+  color: #ffffff;
+  opacity: 0.9;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.dk-hud-nav button.dk-active {
+  background: rgba(255, 255, 255, 0.09);
+  color: #ffffff;
+  opacity: 1;
+}
+
+/* Atrium Hub Cards */
+.dk-preview-card {
+  position: fixed;
+  left: 2rem;
+  bottom: 3.75rem;
+  z-index: 35;
+  width: min(24.5rem, calc(100vw - 2.5rem));
+  padding: 1.15rem 1.25rem;
+  border-radius: 10px;
+  background: rgba(10, 11, 13, 0.82);
+  border: none !important;
+  box-shadow: none;
+  color: #ffffff;
+  pointer-events: auto;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.dk-preview-card[data-hidden="true"],
+.dk-scroll-cue[data-hidden="true"],
+.dk-index-progress[data-hidden="true"] {
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(0, 8px, 0);
+}
+
+.dk-preview-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-family: "Geist Mono", ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.dk-index-badge {
+  color: #ffffff;
+  font-weight: 500;
+}
+
+.dk-cat-pill {
+  padding: 0.18rem 0.5rem;
+  border-radius: 4px;
+  border: none !important;
+  background: rgba(255, 255, 255, 0.05);
+  color: #8a8d93;
+  font-family: "Geist Mono", ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.dk-preview-title {
+  margin: 0.55rem 0 0.3rem;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 1.28rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.dk-preview-desc {
+  margin: 0;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 0.83rem;
+  line-height: 1.48;
+  color: #8a8d93;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.dk-stack-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.75rem;
+}
+
+.dk-stack-pill {
+  padding: 0.18rem 0.48rem;
+  border-radius: 4px;
+  border: none !important;
+  background: rgba(255, 255, 255, 0.04);
+  font-family: "Geist Mono", ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: #8a8d93;
+  text-transform: uppercase;
+}
+
+.dk-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 0.9rem;
+}
+
+.dk-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.46rem 0.85rem;
+  border-radius: 6px;
+  border: none !important;
+  outline: none;
+  box-shadow: none;
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  font-family: "Geist Mono", ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.18s ease;
+}
+
+.dk-btn-primary:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.dk-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.46rem 0.85rem;
+  border-radius: 6px;
+  border: none !important;
+  outline: none;
+  box-shadow: none;
+  background: rgba(255, 255, 255, 0.04);
+  color: #ffffff;
+  opacity: 0.78;
+  font-family: "Geist Mono", ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.18s ease, opacity 0.18s ease;
+}
+
+.dk-btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.09);
+  opacity: 1;
+}
+
+.dk-index-progress {
+  position: fixed;
+  left: 2rem;
+  top: 10.75rem;
+  z-index: 34;
+  width: 13.25rem;
+  padding: 0.6rem 0.8rem;
+  border-radius: 8px;
+  background: rgba(10, 11, 13, 0.82);
+  border: none !important;
+  box-shadow: none;
+  pointer-events: auto;
+  transition: opacity 0.2s ease;
+}
+
+.dk-progress-head {
+  display: flex;
+  justify-content: space-between;
+  font-family: "Geist Mono", ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: #8a8d93;
+  text-transform: uppercase;
+  margin-bottom: 0.38rem;
+}
+
+.dk-progress-track {
+  height: 2px;
+  width: 100%;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.dk-progress-fill {
+  height: 100%;
+  background: #ffffff;
+  transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dk-quick-dots {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.35rem;
+  margin-top: 0.5rem;
+}
+
+.dk-quick-dots button {
+  cursor: pointer;
+  border: none !important;
+  outline: none;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.03);
+  color: #8a8d93;
+  opacity: 0.6;
+  font-family: "Geist Mono", ui-monospace, monospace;
+  font-size: 10px;
+  padding: 0.22rem 0;
+  transition: all 0.18s ease;
+}
+
+.dk-quick-dots button.dk-dot-active {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  opacity: 1;
+}
+
+.dk-scroll-cue {
+  position: fixed;
+  left: 50%;
+  bottom: 1.35rem;
+  transform: translateX(-50%);
+  z-index: 35;
+  padding: 0.42rem 0.9rem;
+  border-radius: 9999px;
+  background: rgba(10, 11, 13, 0.82);
+  border: none !important;
+  box-shadow: none;
+  font-family: "Geist Mono", ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ffffff;
+  opacity: 0.85;
+  pointer-events: auto;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: opacity 0.2s ease, background-color 0.2s ease;
+}
+
+.dk-scroll-cue:hover {
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* Scroll-Scrubbed Clip-Path Section Reveals */
+[data-dk-clip] {
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 0.55s ease;
+  will-change: clip-path, transform, opacity;
+}
+
+[data-dk-clip="hidden"] {
+  clip-path: inset(8% 0 8% 0);
+  transform: translate3d(0, 20px, 0);
+  opacity: 0.15;
+}
+
+/* Expanded /about Stage */
+.dk-about-page {
+  max-width: 82rem;
+  margin: 0 auto;
+  padding: 6.25rem 2.25rem 7rem;
+  color: #ffffff;
+  pointer-events: auto;
+}
+
+.dk-about-top-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.dk-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.42rem 0.85rem;
+  border-radius: 9999px;
+  background: rgba(16, 18, 21, 0.9);
+  font-family: "Geist Mono", ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #8a8d93;
+}
+
+.dk-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: #ffffff;
+}
+
+/* Physical-Tab Tilted Floating Folders Grid */
+.dk-bento-stage {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.dk-folders-playground {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.35rem 1.15rem;
+}
+
+.dk-phys-folder {
+  position: relative;
+  display: block;
+  text-decoration: none;
+  cursor: pointer;
+  border: none !important;
+  outline: none;
+  background: transparent;
+  padding: 0;
+  text-align: left;
+  will-change: transform;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dk-phys-folder[data-tilt="1"] { transform: rotate(-2.2deg); }
+.dk-phys-folder[data-tilt="2"] { transform: rotate(1.8deg); }
+.dk-phys-folder[data-tilt="3"] { transform: rotate(-1.5deg); }
+.dk-phys-folder[data-tilt="4"] { transform: rotate(2.1deg); }
+.dk-phys-folder[data-tilt="5"] { transform: rotate(-1.8deg); }
+.dk-phys-folder[data-tilt="6"] { transform: rotate(1.4deg); }
+
+.dk-phys-folder:hover {
+  transform: translate3d(0, -10px, 0) rotate(0deg) scale(1.02) !important;
+  z-index: 10;
+}
+
+.dk-folder-tab-ear {
+  width: 42%;
+  height: 18px;
+  border-radius: 8px 8px 0 0;
+  background: #17191d;
+}
+
+.dk-folder-body {
+  padding: 0.85rem;
+  border-radius: 0 12px 12px 12px;
+  background: #101215;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+  border: none !important;
+}
+
+.dk-folder-badge-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.65rem;
+}
+
+.dk-folder-num {
+  padding: 0.16rem 0.45rem;
+  border-radius: 9999px;
+  background: #1d2025;
+  color: #ffffff;
+  font-family: "Geist Mono", ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+}
+
+.dk-folder-mini-ui {
+  height: 82px;
+  border-radius: 8px;
+  background: #0a0b0d;
+  padding: 0.55rem 0.65rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.dk-mini-bar {
+  display: flex;
+  justify-content: space-between;
+  font-family: "Geist Mono", ui-monospace, monospace;
+  font-size: 9px;
+  letter-spacing: 0.07em;
+  color: #8a8d93;
+  text-transform: uppercase;
+}
+
+.dk-mini-lines {
+  display: grid;
+  gap: 0.28rem;
+}
+
+.dk-mini-line {
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.dk-mini-line.short { width: 58%; background: rgba(255, 255, 255, 0.28); }
+.dk-mini-line.mid { width: 82%; }
+
+.dk-folder-title {
+  margin-top: 0.7rem;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 0.96rem;
+  font-weight: 500;
+  color: #ffffff;
+}
+
+.dk-folder-sub {
+  margin-top: 0.15rem;
+  font-family: "Geist Mono", ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  color: #8a8d93;
+  text-transform: uppercase;
+}
+
+/* Supporting Bento Column (Intro Note + Dwij_Story.md + Analog Clock) */
+.dk-bento-side {
+  display: grid;
+  gap: 1.15rem;
+}
+
+.dk-note-card {
+  padding: 1.35rem;
+  border-radius: 12px;
+  background: #14161a;
+  transform: rotate(1.1deg);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+  border: none !important;
+}
+
+.dk-note-text {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 0.94rem;
+  line-height: 1.58;
+  color: #ffffff;
+}
+
+.dk-side-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.dk-story-card,
+.dk-clock-card {
+  padding: 1.1rem;
+  border-radius: 12px;
+  background: #101215;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.5);
+  border: none !important;
+  color: #ffffff;
+}
+
+.dk-story-card {
+  cursor: pointer;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.65rem;
+  transition: transform 0.25s ease, background-color 0.2s ease;
+}
+
+.dk-story-card:hover {
+  transform: translate3d(0, -4px, 0);
+  background: #17191d;
+}
+
+.dk-analog-face {
+  position: relative;
+  width: 68px;
+  height: 68px;
+  border-radius: 9999px;
+  background: #0a0b0d;
+  margin: 0 auto 0.55rem;
+}
+
+.dk-hand {
+  position: absolute;
+  left: 50%;
+  bottom: 50%;
+  transform-origin: bottom center;
+  background: #ffffff;
+  border-radius: 2px;
+}
+
+.dk-hand.hour { width: 2px; height: 18px; margin-left: -1px; }
+.dk-hand.min { width: 1.5px; height: 24px; margin-left: -0.75px; opacity: 0.85; }
+.dk-hand.sec { width: 1px; height: 27px; margin-left: -0.5px; opacity: 0.45; }
+
+/* 3D Depth Carousel (perspective: 1200px) */
+.dk-carousel-section {
+  margin-top: 4rem;
+}
+
+.dk-carousel-viewport {
+  position: relative;
+  height: 330px;
+  perspective: 1200px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+}
+
+.dk-carousel-card {
+  position: absolute;
+  width: min(360px, 84vw);
+  padding: 1.4rem;
+  border-radius: 12px;
+  background: #101215;
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.72);
+  border: none !important;
+  color: #ffffff;
+  cursor: pointer;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 0.5s ease;
+  will-change: transform, opacity;
+}
+
+.dk-carousel-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+/* Technical Arsenal & Credentials */
+.dk-arsenal-table {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.dk-card-surface {
+  background: rgba(10, 11, 13, 0.82);
+  border: none !important;
+  box-shadow: none;
+  border-radius: 10px;
+  padding: 1.15rem 1.25rem;
+}
+
+/* Bottom Floating Action Dock on /about */
+.dk-bottom-dock {
+  position: fixed;
+  left: 50%;
+  bottom: 1.25rem;
+  transform: translateX(-50%);
+  z-index: 44;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem;
+  border-radius: 9999px;
+  background: rgba(16, 18, 21, 0.92);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7);
+  border: none !important;
+}
+
+/* Dwij_Story.md Modal */
+.dk-story-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(6, 7, 8, 0.86);
+  padding: 1.5rem;
+}
+
+.dk-story-modal-card {
+  width: min(42rem, 100%);
+  max-height: 84vh;
+  overflow-y: auto;
+  padding: 1.75rem;
+  border-radius: 12px;
+  background: #101215;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+  color: #ffffff;
+}
+
+/* White Sparkle Confetti */
+.dk-confetti-piece {
+  position: fixed;
+  width: 5px;
+  height: 5px;
+  background: #ffffff;
+  border-radius: 9999px;
+  pointer-events: none;
+  z-index: 80;
+}
+
+@media (max-width: 1080px) {
+  .dk-bento-stage {
+    grid-template-columns: 1fr;
+  }
+  .dk-folders-playground {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .dk-hud-nav {
+    top: 1.1rem;
+    right: 1.1rem;
+  }
+  .dk-index-progress {
+    display: none;
+  }
+  .dk-preview-card {
+    left: 1rem;
+    right: 1rem;
+    width: auto;
+    bottom: 3.9rem;
+    padding: 0.95rem;
+  }
+  .dk-folders-playground,
+  .dk-arsenal-table,
+  .dk-side-row {
+    grid-template-columns: 1fr;
+  }
+  .dk-about-page {
+    padding: 5.5rem 1.15rem 6.5rem;
+  }
+}
