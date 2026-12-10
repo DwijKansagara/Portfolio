@@ -1,0 +1,74 @@
+{
+  "identity": {
+    "name": "Dwij Kansagara",
+    "roleTitle": "FULL-STACK & AI DEVELOPER",
+    "domain": "dwij.antideploy.app",
+    "location": "Rajkot, India",
+    "timezone": "Asia/Kolkata"
+  },
+  "about": {
+    "headline": "Full-stack AI, creative 3D web, and robotics.",
+    "intro": "Find me on GitHub or reach out directly.",
+    "bio": [
+      "I'm Dwij Kansagara, a full-stack and AI developer from Rajkot building autonomous desktop voice agents, WebGL 3D experiences, and multimodal AI web applications."
+    ],
+    "availability": "Available for collaborations & builds",
+    "contactLabel": "Email",
+    "contactValue": "dwijkansagara150911@gmail.com",
+    "links": [
+      ["GitHub", "https://github.com/dwijkansagara"],
+      ["LinkedIn", "https://www.linkedin.com/in/dwij-kansagara-77956b446/"]
+    ],
+    "scope": ["Full-Stack", "AI Agents", "WebGL / 3D", "Robotics"],
+    "blocks": [
+      ["Stack", ["Python", "TypeScript", "React", "Next.js", "Three.js", "Web Audio", "OpenRouter", "Google APIs"]],
+      ["Highlights", ["J.A.R.V.I.S.", "LUMINA AI", "SPINY 3D", "HEY CLICKY"]]
+    ]
+  },
+  "projects": [
+    {
+      "slot": "btq",
+      "title": "J.A.R.V.I.S.",
+      "kind": "AI Agent",
+      "headline": "Autonomous desktop AI assistant powered by OpenRouter & Google APIs.",
+      "desc": "A voice-first personal AI assistant engineered in Python with real-time reasoning via OpenRouter and deep Google APIs integration for calendar, mail, and system automation.",
+      "role": "Creator & Lead Developer",
+      "tags": ["PYTHON", "OPENROUTER", "GOOGLE APIS"],
+      "captions": ["Voice Core", "Automation"],
+      "url": "https://dwij-jarvis.antideploy.com"
+    },
+    {
+      "slot": "shield-tower",
+      "title": "LUMINA AI",
+      "kind": "Multimodal AI",
+      "headline": "Gesture- and voice-controlled music synthesis in the browser.",
+      "desc": "An interactive web instrument combining Teachable Machine vision models, JavaScript state choreography, and real-time Web Audio synthesis for hands-free sound creation.",
+      "role": "Creator & Developer",
+      "tags": ["TEACHABLE MACHINE", "JAVASCRIPT", "WEB AUDIO"],
+      "captions": ["Gesture Engine", "Web Audio"],
+      "url": "https://lumina.antideploy.com"
+    },
+    {
+      "slot": "bynar",
+      "title": "SPINY 3D",
+      "kind": "WebGL / 3D",
+      "headline": "Interactive 3D web experience built with Three.js and React.",
+      "desc": "A high-craft WebGL showcase featuring custom procedural 3D motion, responsive camera choreography, and GPU-accelerated TypeScript architecture.",
+      "role": "Creator & 3D Engineer",
+      "tags": ["THREE.JS", "REACT", "TYPESCRIPT"],
+      "captions": ["3D Viewport", "Motion"],
+      "url": "https://spiny3d.antideploy.app"
+    },
+    {
+      "slot": "map",
+      "title": "HEY CLICKY",
+      "kind": "Voice AI",
+      "headline": "Hands-free desktop voice agent for web search and PC control.",
+      "desc": "A hybrid Python and Next.js voice assistant built for fast web search, browser automation, and natural-language Windows desktop control.",
+      "role": "Creator & Full-Stack Dev",
+      "tags": ["PYTHON", "NEXT.JS", "VOICE AI"],
+      "captions": ["Voice Pipeline", "Desktop Control"],
+      "url": "https://heyclicky.antideploy.app"
+    }
+  ]
+}
