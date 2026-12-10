@@ -1,10 +1,14 @@
 import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
+import zlib from "node:zlib";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT) || 3000;
+
+const CSP =
+  "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https: wss:; media-src 'self' blob: data: https:; worker-src 'self' blob:;";
 
 const SECURITY_HEADERS = {
   "Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload",
@@ -12,7 +16,8 @@ const SECURITY_HEADERS = {
   "X-Frame-Options": "SAMEORIGIN",
   "Referrer-Policy": "strict-origin-when-cross-origin",
   "Permissions-Policy": "camera=(self), microphone=(self), geolocation=()",
-  "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https: wss:; media-src 'self' blob: data: https:; worker-src 'self' blob:;",
+  "Cross-Origin-Opener-Policy": "same-origin-allow-popups",
+  "Content-Security-Policy": CSP,
 };
 
 const MIME = {
@@ -32,10 +37,16 @@ const MIME = {
   ".txt": "text/plain; charset=utf-8",
 };
 
+const COMPRESSIBLE = new Set([".html", ".js", ".css", ".json", ".svg", ".xml", ".txt", ".bin", ".glb"]);
+
 const server = http.createServer((req, res) => {
   const urlPath = decodeURIComponent((req.url || "/").split("?")[0]);
   if (urlPath === "/_vercel/insights/script.js") {
-    res.writeHead(200, { ...SECURITY_HEADERS, "Content-Type": "application/javascript; charset=utf-8" });
+    res.writeHead(200, {
+      ...SECURITY_HEADERS,
+      "Content-Type": "application/javascript; charset=utf-8",
+      "Cache-Control": "public, max-age=31536000, immutable",
+    });
     res.end("");
     return;
   }
@@ -59,12 +70,35 @@ const server = http.createServer((req, res) => {
   }
 
   const ext = path.extname(filePath).toLowerCase();
-  res.writeHead(200, {
+  const isImmutable =
+    urlPath.startsWith("/assets/") ||
+    urlPath.startsWith("/fonts/") ||
+    urlPath.startsWith("/models/") ||
+    urlPath.startsWith("/projects/");
+
+  const headers = {
     ...SECURITY_HEADERS,
     "Content-Type": MIME[ext] || "application/octet-stream",
-    "Cache-Control": ext === ".html" ? "no-cache" : "public, max-age=3600",
-  });
-  fs.createReadStream(filePath).pipe(res);
+    "Cache-Control":
+      ext === ".html"
+        ? "no-cache"
+        : isImmutable
+          ? "public, max-age=31536000, immutable"
+          : "public, max-age=86400",
+    Vary: "Accept-Encoding",
+  };
+
+  const accept = String(req.headers["accept-encoding"] || "");
+  if (COMPRESSIBLE.has(ext) && accept.includes("br")) {
+    res.writeHead(200, { ...headers, "Content-Encoding": "br" });
+    fs.createReadStream(filePath).pipe(zlib.createBrotliCompress()).pipe(res);
+  } else if (COMPRESSIBLE.has(ext) && accept.includes("gzip")) {
+    res.writeHead(200, { ...headers, "Content-Encoding": "gzip" });
+    fs.createReadStream(filePath).pipe(zlib.createGzip()).pipe(res);
+  } else {
+    res.writeHead(200, headers);
+    fs.createReadStream(filePath).pipe(res);
+  }
 });
 
 server.listen(PORT, "0.0.0.0", () => {

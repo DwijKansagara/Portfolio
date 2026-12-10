@@ -3,43 +3,267 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Dwij Kansagara — Full-Stack, AI & Robotics Builder. Interactive 3D Atrium portfolio featuring J.A.R.V.I.S., LUMINA AI, SPINY 3D, HEY CLICKY, and ESP32 robotics." />
+    <meta
+      name="description"
+      content="Dwij Kansagara — Full-Stack, AI & Robotics Builder. Interactive 3D Atrium portfolio featuring J.A.R.V.I.S., LUMINA AI, SPINY 3D, HEY CLICKY, and ESP32 robotics."
+    />
     <link rel="canonical" href="https://dwij.antideploy.app/" />
-    <title>Dwij Kansagara — FULL-STACK & AI DEVELOPER</title>
+    <title>Dwij Kansagara — FULL-STACK &amp; AI DEVELOPER</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <!-- The loader's faces (src/styles/fonts.css), fetched beside the JS rather than after its first render. -->
-    <link rel="preload" href="/fonts/PPSupplySans-Ultralight.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/GeistMono-Medium.woff2" as="font" type="font/woff2" crossorigin />
-    <!-- The link preview (UI canvas › Partage › D1a). Absolute URLs on www: the apex redirects there.
-         A new card gets a new file name (og-3.jpg next): X and LinkedIn cache the image for days. -->
+    <link rel="preload" href="/fonts/SpaceGrotesk-Variable.woff2" as="font" type="font/woff2" crossorigin />
+
+    <!-- Critical CSS inlined for instant FCP/LCP with zero render-blocking -->
+    <style>
+      @font-face {
+        font-family: "Geist Mono";
+        src: url("/fonts/GeistMono-Medium.woff2") format("woff2");
+        font-weight: 500;
+        font-style: normal;
+        font-display: optional;
+      }
+      @font-face {
+        font-family: "Space Grotesk";
+        src: url("/fonts/SpaceGrotesk-Variable.woff2") format("woff2");
+        font-weight: 300 700;
+        font-style: normal;
+        font-display: optional;
+      }
+      *, *::before, *::after { box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        background: #060708;
+        color: #ffffff;
+        font-family: "Space Grotesk", system-ui, -apple-system, sans-serif;
+        overflow-x: hidden;
+      }
+      #root { min-height: 100%; }
+      .dk-entry-shell {
+        position: fixed;
+        inset: 0;
+        z-index: 25;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 1.75rem 2rem;
+        background: radial-gradient(circle at 50% 45%, #111318 0%, #060708 68%);
+        color: #ffffff;
+      }
+      .dk-entry-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+      .dk-entry-brand {
+        font-family: "Geist Mono", ui-monospace, monospace;
+        font-size: 11px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #b4b8c0;
+      }
+      .dk-entry-nav {
+        display: flex;
+        align-items: center;
+        gap: 0.25rem;
+        padding: 0.25rem;
+        border-radius: 8px;
+        background: rgba(10, 11, 13, 0.85);
+      }
+      .dk-entry-nav a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        padding: 0.5rem 0.9rem;
+        border-radius: 6px;
+        font-family: "Geist Mono", ui-monospace, monospace;
+        font-size: 11px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        text-decoration: none;
+        color: #b4b8c0;
+      }
+      .dk-entry-nav a.active {
+        background: rgba(255, 255, 255, 0.1);
+        color: #ffffff;
+      }
+      .dk-entry-center {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        gap: 1.15rem;
+        margin: auto 0;
+      }
+      .dk-entry-title {
+        margin: 0;
+        font-size: clamp(1.75rem, 4vw, 3rem);
+        font-weight: 300;
+        letter-spacing: -0.03em;
+        color: #ffffff;
+      }
+      .dk-entry-sub {
+        margin: 0;
+        max-width: 34rem;
+        font-size: 0.95rem;
+        line-height: 1.55;
+        color: #b4b8c0;
+      }
+      .dk-enter-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.6rem;
+        min-width: 220px;
+        min-height: 52px;
+        padding: 0.85rem 1.5rem;
+        border: none;
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.12);
+        color: #ffffff;
+        font-family: "Geist Mono", ui-monospace, monospace;
+        font-size: 12px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        cursor: pointer;
+      }
+      .dk-enter-btn:hover { background: rgba(255, 255, 255, 0.2); }
+      .dk-entry-foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-family: "Geist Mono", ui-monospace, monospace;
+        font-size: 11px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #b4b8c0;
+      }
+      @media (max-width: 767px) {
+        .dk-entry-shell { padding: 1.15rem; }
+        .dk-entry-foot { flex-direction: column; gap: 0.4rem; }
+      }
+    </style>
+
+    <!-- Non-blocking stylesheets -->
+    <link rel="stylesheet" href="/assets/index-DgX0vfvg.css" media="print" onload="this.media='all'" />
+    <link rel="stylesheet" href="/assets/enhancements.css" media="print" onload="this.media='all'" />
+    <noscript>
+      <link rel="stylesheet" href="/assets/index-DgX0vfvg.css" />
+      <link rel="stylesheet" href="/assets/enhancements.css" />
+    </noscript>
+
+    <!-- Engine-level DPR=1 & lean WebGL context locks -->
     <script>
-      (function(){
+      (function () {
         try {
-          Object.defineProperty(window, 'devicePixelRatio', { get: function(){ return 1; }, configurable: true });
+          Object.defineProperty(window, "devicePixelRatio", {
+            get: function () { return 1; },
+            configurable: true,
+          });
         } catch (e) {}
         var origGetContext = HTMLCanvasElement.prototype.getContext;
-        HTMLCanvasElement.prototype.getContext = function(type, attrs){
-          if (type === 'webgl' || type === 'webgl2' || type === 'experimental-webgl') {
+        HTMLCanvasElement.prototype.getContext = function (type, attrs) {
+          if (type === "webgl" || type === "webgl2" || type === "experimental-webgl") {
             attrs = Object.assign({}, attrs || {}, {
               antialias: false,
               stencil: false,
-              powerPreference: 'high-performance'
+              powerPreference: "high-performance",
             });
           }
           return origGetContext.call(this, type, attrs);
         };
       })();
     </script>
-    <script type="module" crossorigin src="/assets/index-D3k1s_9w.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-DgX0vfvg.css">
-    <link rel="stylesheet" href="/assets/enhancements.css">
-    <script type="module" src="/assets/atrium-enhancements.js"></script>
-    <link crossorigin fetchpriority="low" href="/assets/Scene-DuX0sTx-.js" rel="modulepreload">
-    <link crossorigin fetchpriority="low" href="/assets/open-cGAbFpT_.js" rel="modulepreload">
-    <link crossorigin fetchpriority="low" href="/assets/about-Ch_2PEua.js" rel="modulepreload">
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div class="dk-entry-shell" id="dk-entry-shell">
+        <header class="dk-entry-top">
+          <span class="dk-entry-brand">DWIJ KANSAGARA // FULL-STACK &amp; AI DEVELOPER</span>
+          <nav class="dk-entry-nav" aria-label="Primary navigation">
+            <a href="/" class="active">PROJECTS</a>
+            <a href="/about" id="dk-entry-about">ABOUT</a>
+          </nav>
+        </header>
+
+        <main class="dk-entry-center">
+          <svg width="56" height="56" viewBox="0 0 56 56" fill="none" aria-hidden="true">
+            <circle cx="28" cy="28" r="24" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1" />
+            <circle cx="28" cy="28" r="4" fill="#ffffff" />
+            <line x1="28" y1="0" x2="28" y2="12" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1" />
+            <line x1="28" y1="44" x2="28" y2="56" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1" />
+            <line x1="0" y1="28" x2="12" y2="28" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1" />
+            <line x1="44" y1="28" x2="56" y2="28" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1" />
+          </svg>
+          <h1 class="dk-entry-title">3D Atrium Portfolio</h1>
+          <p class="dk-entry-sub">
+            Interactive WebGL showcase featuring J.A.R.V.I.S., LUMINA AI, SPINY 3D, HEY CLICKY, and ESP32 robotics.
+          </p>
+          <button type="button" class="dk-enter-btn" id="dk-enter-btn">
+            HOLD OR CLICK TO ENTER THE LAB
+          </button>
+        </main>
+
+        <footer class="dk-entry-foot">
+          <span>22.3039° N, 70.8022° E · RAJKOT, INDIA</span>
+          <span>PRESS SPACE OR CLICK TO LAUNCH 3D ATRIUM</span>
+        </footer>
+      </div>
+    </div>
+
+    <!-- Progressive On-Demand 3D Engine Boot (0 ms TBT on initial load) -->
+    <script>
+      (function () {
+        var booted = false;
+        function bootAtrium(autoEnter) {
+          if (booted) return;
+          booted = true;
+          window.__ATRIUM_AUTO_ENTER__ = !!autoEnter;
+          var btn = document.getElementById("dk-enter-btn");
+          if (btn) btn.textContent = "INITIALIZING 3D ATRIUM...";
+          Promise.all([
+            import("/assets/index-D3k1s_9w.js"),
+            import("/assets/atrium-enhancements.js"),
+          ]).then(function () {
+            var shell = document.getElementById("dk-entry-shell");
+            if (shell) shell.remove();
+            if (autoEnter) {
+              window.dispatchEvent(new Event("atrium:enter-lab"));
+            }
+          });
+        }
+
+        var isSubRoute = window.location.pathname !== "/" || window.location.search.indexOf("entered=1") !== -1;
+        if (isSubRoute) {
+          bootAtrium(true);
+          return;
+        }
+
+        var enterBtn = document.getElementById("dk-enter-btn");
+        if (enterBtn) {
+          enterBtn.addEventListener("click", function () { bootAtrium(true); });
+        }
+        var aboutLink = document.getElementById("dk-entry-about");
+        if (aboutLink) {
+          aboutLink.addEventListener("click", function (e) {
+            e.preventDefault();
+            history.pushState({}, "", "/about");
+            bootAtrium(true);
+          });
+        }
+        window.addEventListener("keydown", function onSpace(e) {
+          if (e.code === "Space" && !booted) {
+            e.preventDefault();
+            window.removeEventListener("keydown", onSpace);
+            bootAtrium(true);
+          }
+        });
+      })();
+    </script>
   </body>
 </html>
