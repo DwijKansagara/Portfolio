@@ -1,0 +1,230 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  /* Light Editorial Theme ("Best of Both" — warm ivory paper & deep charcoal ink) */
+  --background: 60 22% 96%;
+  --foreground: 100 18% 7%;
+  --card: 60 18% 92%;
+  --card-foreground: 100 18% 7%;
+  --muted: 60 12% 88%;
+  --muted-foreground: 100 6% 38%;
+  --border: 100 8% 82%;
+  --input: 100 8% 82%;
+  --primary: 18 88% 58%;
+  --primary-foreground: 100 25% 6%;
+  --accent: 18 88% 58%;
+  --accent-foreground: 100 25% 6%;
+  --secondary: 60 14% 90%;
+  --secondary-foreground: 100 18% 10%;
+  --line: 24 28 22;
+  --grain-opacity: 0.03;
+}
+
+.dark {
+  /* Native kartikeyaa.me Dark Palette */
+  --background: 100 7% 6%;
+  --foreground: 60 22% 94%;
+  --card: 100 6% 9%;
+  --card-foreground: 60 22% 94%;
+  --muted: 100 4% 13%;
+  --muted-foreground: 90 5% 66%;
+  --border: 100 4% 20%;
+  --input: 100 4% 20%;
+  --primary: 18 92% 70%;
+  --primary-foreground: 100 25% 6%;
+  --accent: 18 92% 70%;
+  --accent-foreground: 100 25% 6%;
+  --secondary: 100 5% 12%;
+  --secondary-foreground: 60 22% 94%;
+  --line: 232 236 224;
+  --grain-opacity: 0.05;
+}
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+
+  --font-display: var(--font-bricolage), "Bricolage Grotesque", sans-serif;
+  --font-serif: var(--font-instrument), "Instrument Serif", serif;
+  --font-sans: var(--font-inter), "Inter", sans-serif;
+  --font-mono: var(--font-jetbrains), "JetBrains Mono", monospace;
+}
+
+html {
+  scroll-behavior: auto;
+}
+
+body {
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  transition: background-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* kartikeyaa.me structural utilities */
+.wrap {
+  margin-left: auto;
+  margin-right: auto;
+  width: 100%;
+  max-width: 1440px;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+@media (min-width: 768px) {
+  .wrap {
+    padding-left: 3rem;
+    padding-right: 3rem;
+  }
+}
+
+.display {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 0.96;
+  letter-spacing: -0.03em;
+}
+
+.serif {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+}
+
+.text-gradient {
+  color: hsl(var(--primary));
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: hsl(var(--muted-foreground));
+}
+
+.eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 1.5rem;
+  height: 1px;
+  background-color: rgb(var(--line) / 0.3);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  padding: 0.75rem 1.35rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-primary {
+  background-color: hsl(var(--primary));
+  color: #0c0f0a;
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.04);
+}
+
+.btn-ghost {
+  border: 1px solid rgb(var(--line) / 0.2);
+  background-color: transparent;
+  color: hsl(var(--foreground));
+}
+
+.btn-ghost:hover {
+  border-color: rgb(var(--line) / 0.45);
+  background-color: rgb(var(--line) / 0.06);
+}
+
+.mask-fade-x {
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
+/* Subtle film grain overlay */
+.grain-overlay {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  opacity: var(--grain-opacity);
+  background-image: radial-gradient(hsl(var(--foreground) / 0.35) 0.5px, transparent 0.5px);
+  background-size: 4px 4px;
+}
+
+/* Blinking eyes animation matching kartikeyaa.me navbar */
+@keyframes eye-blink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  96% {
+    transform: scaleY(0.12);
+  }
+}
+
+.animate-eye-blink {
+  animation: eye-blink 4.5s ease-in-out infinite;
+}
+
+/* Marquee animation */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 48s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-eye-blink {
+    animation: none;
+  }
+}
