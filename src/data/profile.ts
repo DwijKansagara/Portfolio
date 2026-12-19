@@ -8,7 +8,7 @@ export const SITE_PROFILE = {
   shortLocation: "Rajkot, IN",
   timezone: "Asia/Kolkata",
   status: "Open to collaborations",
-  canonicalUrl: "https://dwij.antideploy.app",
+  canonicalUrl: "https://dwij-pied.vercel.app",
   education: {
     grade: "Class X (ICSE)",
     school: "Saint Paul's School",

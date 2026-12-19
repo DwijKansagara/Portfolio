@@ -223,14 +223,14 @@ export const PROJECTS: ProjectItem[] = [
   {
     slug: "portfolio",
     index: "08",
-    title: "Portfolio (dwij.antideploy.app)",
+    title: "Portfolio (dwij-pied.vercel.app)",
     tagline:
       "Personal engineering portfolio and motion design laboratory with Express telemetry API.",
     category: "Full-Stack & 3D",
     year: "2026",
     featured: false,
     repoName: "Portfolio",
-    liveUrl: "https://dwij.antideploy.app",
+    liveUrl: "https://dwij-pied.vercel.app",
     githubUrl: "https://github.com/DwijKansagara/Portfolio",
     image: "/projects/portfolio.png",
     techStack: ["React", "TypeScript", "Express", "PostgreSQL", "Vite", "Vitest"],
